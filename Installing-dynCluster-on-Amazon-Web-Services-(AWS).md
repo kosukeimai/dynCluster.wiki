@@ -55,11 +55,11 @@
 9. Locally, download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2).
 
 10. Open a separate terminal and transfer the downloaded packages to your instance. In this example, the packages were downloaded to `~/Dropbox/aws/` and transferred to `~/` on the instance.
-   ```sh
-   scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
-   scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
-   ```
-   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/transfer-packages.png)
+    ```sh
+    scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
+    scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
+    ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/transfer-packages.png)
 
 
 11. Unzip dynCluster on your instance.
