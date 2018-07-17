@@ -35,7 +35,7 @@ Dependencies of this package:
    ![](https://www.dropbox.com/s/0wws2uyc706ho2u/key.png?raw=1)
 
 
-6. Once your instance is up and running, select the instance and click on ``Actions'' to get information about connects 
+6. Once your instance is up and running, select the instance and click on *Actions* to get connection information
 
    ![](https://www.dropbox.com/s/bzurejrsdup6sr9/connect-instance.png?raw=1)
 
