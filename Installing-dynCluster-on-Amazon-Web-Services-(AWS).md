@@ -30,7 +30,7 @@
    ![](https://www.dropbox.com/s/3x2jm9d85r1otym/connect-info.png?raw=1)
 
 
-7. From your local terminal, connect to your instance using your assigned key (e.g., `~/PATH/KEY.pem`, PATH depends on where you've saved your key) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`) listed above
+7. From your local terminal, connect to your instance using your assigned key (e.g., `~/PATH/KEY.pem`, depending on where it's saved) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`) listed above
 
    ![](https://www.dropbox.com/s/qfugasoxibe9v90/login.png?raw=1)
 
