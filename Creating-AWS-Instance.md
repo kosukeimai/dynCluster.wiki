@@ -30,6 +30,11 @@ Dependencies of this package:
    ![](https://www.dropbox.com/s/mmgmwpc03d825zc/choose-spec.png?raw=1)
 
 
+5. Create and download the key to connect to your instance 
+
+   ![](https://www.dropbox.com/s/0wws2uyc706ho2u/key.png?raw=1)
+
+
 5. Log in AMI from local terminal with assigned key (e.g., `~/PATH/KEY.pem`) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`)
 ```sh
 chmod 400 ~/Dropbox/aws/KEY.pem
