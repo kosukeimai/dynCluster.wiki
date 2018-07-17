@@ -92,7 +92,7 @@
     ```
 
 
-14. Finally, build the dynCluster package.
+14. Build the dynCluster package.
     ```sh
     cd ~/dynCluster-master/
     R CMD build .
