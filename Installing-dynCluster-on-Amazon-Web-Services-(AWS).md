@@ -67,6 +67,8 @@
     unzip dynCluster-master.zip
     rm dynCluster-master.zip
     ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/unzip.png)
+
 
 12. Un-tar and build Boost on your instance.
     ```sh
