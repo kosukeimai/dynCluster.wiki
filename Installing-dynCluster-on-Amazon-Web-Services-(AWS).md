@@ -52,6 +52,8 @@
    scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
    scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
    ```
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/transfer-packages.png)
+
 
 10. Unzip dynCluster on your instance.
     ```sh
