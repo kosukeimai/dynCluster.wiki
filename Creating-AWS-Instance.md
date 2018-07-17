@@ -14,6 +14,7 @@ Dependencies of this package:
 
 ![](https://www.dropbox.com/s/q7fobqk8xgzut5e/main.png?raw=1)
 
+
 2. Launch an Amazon Machine Image (AMI) Instance
 
 ![](https://www.dropbox.com/s/hx2zkz6qiciqh2d/launch-instance.png?raw=1)
