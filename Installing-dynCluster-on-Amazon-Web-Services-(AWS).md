@@ -40,7 +40,7 @@
    ![](https://www.dropbox.com/s/qfugasoxibe9v90/login.png?raw=1)
 
 
-8. Update and install dependencies on the instance
+8. Update and install dependencies on your instance
    ```sh
    sudo yum update
    sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
@@ -58,7 +58,6 @@
    unzip dynCluster-master.zip
    rm dynCluster-master.zip
    ```
-
 
 11. Un-tar and build Boost
    ```sh
