@@ -46,24 +46,21 @@
    sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
    ```
 
-9. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2)
-
-
-10. Transfer downloaded files from local to AMI
+9. Locally download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2) and transfer them to your instance
    ```sh
    scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
    scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
    ```
 
 
-11. Unzip dynCluster
+10. Unzip dynCluster
    ```sh
    unzip dynCluster-master.zip
    rm dynCluster-master.zip
    ```
 
 
-12. Un-tar and build Boost
+11. Un-tar and build Boost
    ```sh
    JOBS=`grep -c ^processor /proc/cpuinfo`
    export BOOST_VERSION="1_55_0"
@@ -76,14 +73,14 @@
    ```
 
 
-13. Set up support for libraries installed in /usr/local/lib
+12. Set up support for libraries installed in /usr/local/lib
    ```sh
    sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
    sudo ldconfig
    ```
 
 
-14. Install R packages
+13. Install R packages
    ```sh
    R
    ```    
@@ -96,7 +93,7 @@
    ```
 
 
-15. Build dynCluster package
+14. Build dynCluster package
    ```sh
    cd ~/dynCluster-master/
    R CMD build .
