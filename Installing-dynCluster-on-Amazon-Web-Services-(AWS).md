@@ -43,8 +43,13 @@
 8. Update and install dependencies on your instance.
    ```sh
    sudo yum update
+   ```
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/sudo-yum-update.png)
+
+   ```sh
    sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
    ```
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/install-openmpi.png)
 
 
 9. Locally, download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2) and transfer them to your instance. In this example, the packages are saved to `~/Dropbox/aws/` and transferred to `~/` on the instance.
