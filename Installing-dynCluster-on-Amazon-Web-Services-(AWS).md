@@ -89,6 +89,7 @@
     sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
     sudo ldconfig
     ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-library-support.png)
 
 
 14. Open R, and install R packages that dynCluster depends on.
