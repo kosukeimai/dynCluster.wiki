@@ -16,7 +16,7 @@ Dependencies of this package:
 
 2. Launch an Amazon Machine Image (AMI) Instance
 
-![](https://www.dropbox.com/s/4k8q8vdcace79j7/aws-launch-instance.png?raw=1)
+![](https://www.dropbox.com/s/hx2zkz6qiciqh2d/launch-instance.png?raw=1)
 
  + Choose instance type *Amazon Linux AMI*
    ![](https://www.dropbox.com/s/xaptww2366mwn2u/choose-instance.png?raw=1)
