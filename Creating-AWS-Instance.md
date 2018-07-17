@@ -42,13 +42,13 @@ Dependencies of this package:
    ![](https://www.dropbox.com/s/3x2jm9d85r1otym/connect-info.png?raw=1)
 
 
-5. Log in AMI from your local terminal with assigned key (e.g., `~/PATH/KEY.pem`) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`)
+7. Log in AMI from your local terminal with assigned key (e.g., `~/PATH/KEY.pem`) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`)
 
    ![](https://www.dropbox.com/s/qfugasoxibe9v90/login.png?raw=1)
 
    ```sh
    cd ~/Dropbox/aws/keys/
-   chmod 400 ~/Dropbox/aws/KEY.pem
+   chmod 400 tutorial.pem
    ssh -i ~/Dropbox/aws/KEY.pem ec2-user@ec2...compute.amazonaws.com
    ```
 
