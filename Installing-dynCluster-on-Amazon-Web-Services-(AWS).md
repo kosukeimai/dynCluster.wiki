@@ -103,6 +103,7 @@
     ```sh
     q()
     ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-R.png)
 
 
 15. Build the dynCluster package.
