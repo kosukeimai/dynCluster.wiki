@@ -12,6 +12,8 @@ Dependencies of this package:
 
 1. Create an [Amazon AWS account](https://aws.amazon.com/)
 
+![](https://www.dropbox.com/s/fb0y8t5n3gmcu69/aws-main.png?dl=0)
+
 2. Launch an Amazon Machine Image (AMI) Instance
 
  + Choose instance type *Amazon Linux AMI*
