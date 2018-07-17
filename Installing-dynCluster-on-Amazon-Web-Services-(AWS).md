@@ -52,7 +52,9 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/install-openmpi.png)
 
 
-9. Locally, download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2) and transfer them to your instance. In this example, the packages are saved to `~/Dropbox/aws/` and transferred to `~/` on the instance.
+9. Locally, download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2).
+
+10. Open a separate terminal and transfer the downloaded packages to your instance. In this example, the packages were downloaded to `~/Dropbox/aws/` and transferred to `~/` on the instance.
    ```sh
    scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
    scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
@@ -60,13 +62,13 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/transfer-packages.png)
 
 
-10. Unzip dynCluster on your instance.
+11. Unzip dynCluster on your instance.
     ```sh
     unzip dynCluster-master.zip
     rm dynCluster-master.zip
     ```
 
-11. Un-tar and build Boost on your instance.
+12. Un-tar and build Boost on your instance.
     ```sh
     JOBS=`grep -c ^processor /proc/cpuinfo`
     export BOOST_VERSION="1_55_0"
@@ -79,14 +81,14 @@
     ```
 
 
-12. Set up support for libraries installed in `/usr/local/lib`
+13. Set up support for libraries installed in `/usr/local/lib`
     ```sh
     sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
     sudo ldconfig
     ```
 
 
-13. Open R, and install R packages that dynCluster depends on.
+14. Open R, and install R packages that dynCluster depends on.
     ```sh
     R
     ```    
@@ -99,7 +101,7 @@
     ```
 
 
-14. Build the dynCluster package.
+15. Build the dynCluster package.
     ```sh
     cd ~/dynCluster-master/
     R CMD build .
