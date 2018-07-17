@@ -81,6 +81,7 @@
     sudo ./b2 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system toolset=gcc link=shared release install
     cd ../
     ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/untar.png)
 
 
 13. Set up support for libraries installed in `/usr/local/lib`
