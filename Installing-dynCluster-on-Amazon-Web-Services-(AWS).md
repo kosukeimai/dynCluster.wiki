@@ -1,5 +1,3 @@
-## Installing dynCluster on Amazon Linux AMI
-
 1. Create an [Amazon AWS account](https://aws.amazon.com/)
 
    ![](https://www.dropbox.com/s/q7fobqk8xgzut5e/main.png?raw=1)
