@@ -55,10 +55,10 @@
    ```
 
 10. Unzip dynCluster on the instance.
-   ```sh
-   unzip dynCluster-master.zip
-   rm dynCluster-master.zip
-   ```
+    ```sh
+    unzip dynCluster-master.zip
+    rm dynCluster-master.zip
+    ```
 
 11. Un-tar and build Boost on the instance.
    ```sh
