@@ -106,7 +106,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-R.png)
 
 
-15. Build the dynCluster package.
+15. Final step: build the dynCluster package.
     ```sh
     cd ~/dynCluster-master/
     R CMD build .
