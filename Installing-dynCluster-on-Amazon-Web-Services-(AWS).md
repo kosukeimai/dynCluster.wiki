@@ -31,14 +31,14 @@
 
 
 7. From your local terminal, connect to your instance using your assigned key (e.g., `~/PATH/KEY.pem`, depending on where it's saved) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`) listed above
-
-   ![](https://www.dropbox.com/s/qfugasoxibe9v90/login.png?raw=1)
-
    ```sh
    cd ~/Dropbox/aws/keys/
    chmod 400 tutorial.pem
    ssh -i tutorial.pem ec2-user@ec2...compute.amazonaws.com
    ```
+
+   ![](https://www.dropbox.com/s/qfugasoxibe9v90/login.png?raw=1)
+
 
 8. Update and install dependencies
    ```sh
