@@ -39,6 +39,8 @@ Dependencies of this package:
 
    ![](https://www.dropbox.com/s/bzurejrsdup6sr9/connect-instance.png?raw=1)
 
+   ![](https://www.dropbox.com/s/3x2jm9d85r1otym/connect-info.png?raw=1)
+
 
 5. Log in AMI from local terminal with assigned key (e.g., `~/PATH/KEY.pem`) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`)
 ```sh
