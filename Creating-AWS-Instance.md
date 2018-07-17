@@ -16,6 +16,8 @@ Dependencies of this package:
 
 2. Launch an Amazon Machine Image (AMI) Instance
 
+![](https://www.dropbox.com/s/4k8q8vdcace79j7/aws-launch-instance.png?raw=1)
+
  + Choose instance type *Amazon Linux AMI*
  + Choose instance with sufficient CPU, memory, storage, etc., depending on the size of your dataset
 
