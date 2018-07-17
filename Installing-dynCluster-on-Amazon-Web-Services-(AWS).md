@@ -1,6 +1,6 @@
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
 
-   ![](https://www.dropbox.com/s/q7fobqk8xgzut5e/main.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/main.png)
 
 
 2. Once you are signed in, launch an Instance.
