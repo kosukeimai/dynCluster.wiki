@@ -70,10 +70,10 @@
     ./b2 -d1 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system link=shared release toolset=gcc stage
     sudo ./b2 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system toolset=gcc link=shared release install
     cd ../
-   ```
+    ```
 
 
-12. Set up support for libraries installed in /usr/local/lib
+12. Set up support for libraries installed in `/usr/local/lib`
     ```sh
     sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
     sudo ldconfig
