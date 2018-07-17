@@ -73,7 +73,7 @@
    ```
 
 
-12. Set up support for libraries installed in `/usr/local/lib`
+12. Set up support for libraries installed in ``/usr/local/lib``
     ```sh
     sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
     sudo ldconfig
