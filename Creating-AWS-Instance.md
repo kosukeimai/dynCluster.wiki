@@ -12,7 +12,7 @@ Dependencies of this package:
 
 1. Create an [Amazon AWS account](https://aws.amazon.com/)
 
-![](https://www.dropbox.com/s/fb0y8t5n3gmcu69/aws-main.png?raw=1)
+![](https://www.dropbox.com/s/q7fobqk8xgzut5e/main.png?raw=1)
 
 2. Launch an Amazon Machine Image (AMI) Instance
 
