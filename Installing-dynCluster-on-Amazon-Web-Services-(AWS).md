@@ -1,10 +1,10 @@
-# Dependencies of this package:
+### Dependencies of this package:
 
     * boost/1.55.0
     * openmpi
     * Rcpp
 
-# Step-by-step installation instructions: 
+### Step-by-step installation instructions: 
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
 
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/main.png)
