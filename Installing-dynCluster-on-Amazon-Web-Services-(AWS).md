@@ -114,3 +114,4 @@
     R CMD check --as-cran .
     R CMD INSTALL .
     ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/build-dynCluster.png)
