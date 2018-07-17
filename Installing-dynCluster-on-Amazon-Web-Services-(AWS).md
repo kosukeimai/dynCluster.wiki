@@ -54,13 +54,13 @@
    scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
    ```
 
-10. Unzip dynCluster
+10. Unzip dynCluster on the instance.
    ```sh
    unzip dynCluster-master.zip
    rm dynCluster-master.zip
    ```
 
-11. Un-tar and build Boost
+11. Un-tar and build Boost on the instance.
    ```sh
    JOBS=`grep -c ^processor /proc/cpuinfo`
    export BOOST_VERSION="1_55_0"
