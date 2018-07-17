@@ -21,6 +21,7 @@ Dependencies of this package:
  + Choose instance type *Amazon Linux AMI*
    ![](https://www.dropbox.com/s/xaptww2366mwn2u/choose-instance.png?raw=1)
  + Choose instance with sufficient CPU, memory, storage, etc., depending on the size of your dataset
+   ![](https://www.dropbox.com/s/mmgmwpc03d825zc/choose-spec.png?raw=1)
 
 3. Log in AMI from local terminal with assigned key (e.g., `~/PATH/KEY.pem`) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`)
 ```sh
