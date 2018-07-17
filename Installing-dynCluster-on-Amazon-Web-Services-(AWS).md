@@ -5,29 +5,29 @@
 
 2. Once you are signed in, launch an Instance.
 
-   ![](https://www.dropbox.com/s/hx2zkz6qiciqh2d/launch-instance.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/launch-instance.png)
 
 
 3. Choose instance type *Amazon Linux AMI*.
 
-   ![](https://www.dropbox.com/s/xaptww2366mwn2u/choose-instance.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/choose-instance.png)
 
 
 4. Choose instance with sufficient CPU, memory, storage, etc., depending on the size of your dataset.
 
-   ![](https://www.dropbox.com/s/mmgmwpc03d825zc/choose-spec.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/choose-spec.png)
 
 
 5. Create and download the key to connect to your instance.
 
-   ![](https://www.dropbox.com/s/0wws2uyc706ho2u/key.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/key.png)
 
 
 6. Once your instance is up and running, select the instance and click on *Actions* to get connection information.
 
-   ![](https://www.dropbox.com/s/bzurejrsdup6sr9/connect-instance.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/connect-instance.png)
 
-   ![](https://www.dropbox.com/s/3x2jm9d85r1otym/connect-info.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/connect-info.png)
 
 
 7. From your local terminal, connect to your instance using your assigned key (e.g., `~/PATH/KEY.pem`, depending on where it's saved) and the instance's public DNS (`ec2-user@ec2...compute.amazonaws.com`) listed above.
@@ -37,7 +37,7 @@
    ssh -i tutorial.pem ec2-user@ec2...compute.amazonaws.com
    ```
 
-   ![](https://www.dropbox.com/s/qfugasoxibe9v90/login.png?raw=1)
+   ![](https://github.com/kosukeimai/dynCluster/blob/master/images/login.png)
 
 
 8. Update and install dependencies on your instance.
