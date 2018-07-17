@@ -79,7 +79,7 @@
     ```
 
 
-13. Install R packages that dynCluster depends on.
+13. Open R, and install R packages that dynCluster depends on.
     ```sh
     R
     ```    
