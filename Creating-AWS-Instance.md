@@ -52,64 +52,64 @@ Dependencies of this package:
    ssh -i tutorial.pem ec2-user@ec2...compute.amazonaws.com
    ```
 
-6. Update and install dependencies
+8. Update and install dependencies
    ```sh
    sudo yum update
    sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
    ```
 
-7. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2)
+9. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2)
 
-8. Transfer downloaded files from local to AMI
-```sh
-scp -i ~/Dropbox/aws/KEY.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
-scp -i ~/Dropbox/aws/KEY.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
-```
+10. Transfer downloaded files from local to AMI
+   ```sh
+   scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
+   scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
+   ```
 
-9. Unzip dynCluster
-```sh
-unzip dynCluster-master.zip
-rm dynCluster-master.zip
-```
+11. Unzip dynCluster
+   ```sh
+   unzip dynCluster-master.zip
+   rm dynCluster-master.zip
+   ```
 
-10. Un-tar and build Boost
-```sh
-JOBS=`grep -c ^processor /proc/cpuinfo`
-export BOOST_VERSION="1_55_0"
-tar xf boost_${BOOST_VERSION}.tar.bz2
-cd boost_${BOOST_VERSION}
-./bootstrap.sh
-./b2 -d1 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system link=shared release toolset=gcc stage
-sudo ./b2 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system toolset=gcc link=shared release install
-cd ../
-```
+12. Un-tar and build Boost
+   ```sh
+   JOBS=`grep -c ^processor /proc/cpuinfo`
+   export BOOST_VERSION="1_55_0"
+   tar xf boost_${BOOST_VERSION}.tar.bz2
+   cd boost_${BOOST_VERSION}
+   ./bootstrap.sh
+   ./b2 -d1 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system link=shared release toolset=gcc stage
+   sudo ./b2 -j${JOBS} --with-thread --with-filesystem --with-python --with-regex -sHAVE_ICU=1 --with-program_options --with-system toolset=gcc link=shared release install
+   cd ../
+   ```
 
-11. Set up support for libraries installed in /usr/local/lib
-```sh
-sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
-sudo ldconfig
-```
+13. Set up support for libraries installed in /usr/local/lib
+   ```sh
+   sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
+   sudo ldconfig
+   ```
 
-12. Install R packages
-```sh
-R
-```    
-```R    
-dir.create(Sys.getenv("R_LIBS_USER"), showWarnings = FALSE, recursive = TRUE)
-install.packages(c("Rcpp", "knitr"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu" )
-```
-```sh
-q()
-```
+14. Install R packages
+   ```sh
+   R
+   ```    
+   ```R    
+   dir.create(Sys.getenv("R_LIBS_USER"), showWarnings = FALSE, recursive = TRUE)
+   install.packages(c("Rcpp", "knitr"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu" )
+   ```
+   ```sh
+   q()
+   ```
 
-13. Build dynCluster package
-```sh
-cd ~/dynCluster-master/
-R CMD build .
-R CMD check .
-R CMD check --as-cran .
-R CMD INSTALL .
-```
+15. Build dynCluster package
+   ```sh
+   cd ~/dynCluster-master/
+   R CMD build .
+   R CMD check .
+   R CMD check --as-cran .
+   R CMD INSTALL .
+   ```
 
 ## Running dynCluster on Amazon Linux AMI
 
