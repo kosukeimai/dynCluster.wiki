@@ -1,6 +1,6 @@
 Welcome to the dynCluster (Dynamic Clustering Algorithm) wiki!
 
-This wiki demonstrates how to install and run dynCluster on [Amazon Linux AMI](http://aws.amazon.com/amazon-linux-ami/). For more details on the algorithm, see [Kim, Liao, Imai (2018)](https://www.stevenliao.org/uploads/2/5/6/9/25699716/bigtrade.pdf).
+This first wiki demonstrates how to install dynCluster on [Amazon Linux AMI](http://aws.amazon.com/amazon-linux-ami/). For more details on the algorithm, see [Kim, Liao, Imai (2018)](https://www.stevenliao.org/uploads/2/5/6/9/25699716/bigtrade.pdf).
 
 Dependencies of this package:
 
