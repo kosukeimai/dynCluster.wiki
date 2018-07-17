@@ -49,14 +49,14 @@ Dependencies of this package:
    ```sh
    cd ~/Dropbox/aws/keys/
    chmod 400 tutorial.pem
-   ssh -i ~/Dropbox/aws/KEY.pem ec2-user@ec2...compute.amazonaws.com
+   ssh -i tutorial.pem ec2-user@ec2...compute.amazonaws.com
    ```
 
 6. Update and install dependencies
-```sh
-sudo yum update
-sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
-```
+   ```sh
+   sudo yum update
+   sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
+   ```
 
 7. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2)
 
