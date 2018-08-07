@@ -3,7 +3,6 @@
     * boost/1.55.0
     * openmpi
     * Rcpp
-    * tidyverse
 
 ### Step-by-step Installation Instructions: 
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
@@ -106,7 +105,7 @@
     ```    
     ```R    
     dir.create(Sys.getenv("R_LIBS_USER"), showWarnings = FALSE, recursive = TRUE)
-    install.packages(c("Rcpp", "knitr", "tidyverse"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu" )
+    install.packages(c("Rcpp", "knitr"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu" )
     ```
     ```sh
     q()
