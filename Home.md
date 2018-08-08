@@ -8,7 +8,7 @@ This wiki demonstrates how to install dynCluster on [Amazon Web Services](https:
     * openmpi
     * Rcpp
 
-### Step-by-step Installation Instructions: 
+### Step-by-Step Installation Instructions: 
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
 
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/main.png)
