@@ -1,4 +1,4 @@
-## Running dynCluster on Amazon Web Services: A Toy Example
+### Running dynCluster on Amazon Web Services: A Toy Example
 1. Install dynCluster on [Amazon Web Services (AWS)](https://aws.amazon.com/). See our [Wiki page](https://github.com/kosukeimai/dynCluster/wiki) for step-by-step instructions.
 
 2. Once dynCluster is installed, the R code below creates a small simulated dataset that follows the data generating process described in our paper. The toy example runs on **t2.micro** instances on AWS, which is available as a [free tier](https://aws.amazon.com/free/).
@@ -229,23 +229,23 @@
   + `PMATFILE`: output file for cluster transition probabilities
 
 4. To run dynCluster,
-    + Copy `config.txt` to the folder containing the simulated data and adjust the parameters as needed.
-        ```sh
-        cp ~/dynCluster-master/example/toy/config.txt ~/dynCluster-master/sim-25
-        ```
-    + In R, run the function `mainZTM`. This function wraps and calls C++ functions (e.g., `mainRcpp`) from dynCluster.
-        ```R
-        # load library
-        library(dynCluster)
++ Copy `config.txt` to the folder containing the simulated data and adjust the parameters as needed.
+    ```sh
+    cp ~/dynCluster-master/example/toy/config.txt ~/dynCluster-master/sim-25     
+    ```
++ In R, run the function `mainZTM`. This function wraps and calls C++ functions (e.g., `mainRcpp`) from dynCluster.
+    ```R
+    # load library
+    library(dynCluster)
         
-        # run and time dynCluster
-        ptm <- proc.time() # start the clock
-        mainZTM("./sim-25", comeBack=TRUE)
-        proc.time() - ptm # stop the clock
-        ```
-    + Results will be saved to the same folder
+    # run and time dynCluster
+    ptm <- proc.time() # start the clock
+    mainZTM("./sim-25", comeBack=TRUE)
+    proc.time() - ptm # stop the clock
+    ```
++ Results will be saved to the same folder
 
-## Assessing the Performance of dynCluster using the Toy Example
+### Assessing the Performance of dynCluster using the Toy Example
 1. Set up parameters in R
     ```R
     # clean slate
