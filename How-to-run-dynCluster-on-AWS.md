@@ -209,24 +209,24 @@
 
 3. Besides the dyadic trade data, dynCluster also requires `config.txt` to run. The file contains the parameters used in the simulation.
 
-    ![](images/config.png)
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/config.png)
 
-      + `NSIM`: the number of simulation. Each simulation will use different starting values. The final output will select the simulation that yields the highest log-likelihood.
-      + `MAXITER`: the max number of iterations
-      + `EPS`: the epsilon for convergence
-      + `Z`: the number of clusters
-      + `NU`: the scaling parameter for zero-trade probability
-      + `OP_w_ij`: the mixture responsibilities
-      + `file`: the names of the input files excluding "dynamic_", e.g., 1961, 1962, ..., 1970
-      + `threads`: the number of threads to run parallel (OpenMP)
-      + `MCITERATIONS`: the number of MC iterations
-      + `QFILE`: output file for the Bernoulli probabilities for zero trade
-      + `MUFILE`: output file for the mean of the normal distribution
-      + `SIGMAQFILE`: output file for the variance of the normal distribution
-      + `PIEFILE`: output file for mixture probabilities
-      + `ZETAFILE`: output file for mixture responsibilities
-      + `TFFILE`: output file for cluster trade proportions
-      + `PMATFILE`: output file for cluster transition probabilities
+  + `NSIM`: the number of simulation. Each simulation will use different starting values. The final output will select the simulation that yields the highest log-likelihood.
+  + `MAXITER`: the max number of iterations
+  + `EPS`: the epsilon for convergence
+  + `Z`: the number of clusters
+  + `NU`: the scaling parameter for zero-trade probability
+  + `OP_w_ij`: the mixture responsibilities
+  + `file`: the names of the input files excluding "dynamic_", e.g., 1961, 1962, ..., 1970
+  + `threads`: the number of threads to run parallel (OpenMP)
+  + `MCITERATIONS`: the number of MC iterations
+  + `QFILE`: output file for the Bernoulli probabilities for zero trade
+  + `MUFILE`: output file for the mean of the normal distribution
+  + `SIGMAQFILE`: output file for the variance of the normal distribution
+  + `PIEFILE`: output file for mixture probabilities
+  + `ZETAFILE`: output file for mixture responsibilities
+  + `TFFILE`: output file for cluster trade proportions (non-weighted by time)
+  + `PMATFILE`: output file for cluster transition probabilities
 
 4. To run dynCluster,
     + Copy `config.txt` to the folder containing the simulated data and adjust the parameters as needed.
