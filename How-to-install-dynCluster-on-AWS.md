@@ -3,6 +3,7 @@
     * boost/1.55.0
     * openmpi
     * Rcpp
+    * knitr
 
 ### Step-by-Step Installation Instructions: 
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
