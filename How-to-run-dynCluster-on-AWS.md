@@ -16,7 +16,7 @@
   lapply(pkg, require, character.only = TRUE)
         
   # set the simulation ID number
-  sim.id <- 25
+  sim.id <- 1
         
   # set file directories
   MAIN_DIR <- "~/dynCluster-master"
@@ -240,7 +240,7 @@
         
     # run and time dynCluster
     ptm <- proc.time() # start the clock
-    mainZTM("./sim-25", comeBack=TRUE)
+    mainZTM("./sim-1", comeBack=TRUE)
     proc.time() - ptm # stop the clock
     ```
 + Results will be saved to the same folder
@@ -258,7 +258,7 @@
     lapply(pkg, require, character.only = TRUE)
           
     # set simulation ID number
-    sim.id <- 25
+    sim.id <- 1
           
     # set parameters
     n.cluster <- 3 # the Z in config.txt
@@ -325,7 +325,7 @@
         }, error = function(e) NULL) # if no dyads are assigned to a cluster-year, no corresponding txt file will be created, assign NULL and skip
       })
       
-      # add variable for year
+      # add a variable for year
       out <- out %>%
         mutate(year = years[[element]])
     })
@@ -717,7 +717,7 @@
                     legend.label.low.y = legend.label.low.y)
     ```
     
-8. A side-by-side comparison of the two heatmaps show that the composition of product trade is very similar. This suggests that dynCluster did well in recovering the original clusters.
+8. A side-by-side comparison of the two heatmaps shows that the composition of product trade is very similar. This suggests that dynCluster did well in recovering the original clusters.
 
     True Product Proportion             |  Estimated Product Proportion
     :-------------------------:|:-------------------------:
@@ -757,6 +757,18 @@
       unique()
       
     ## [1] 0.9844444
+
+    # create matrix to show results
+    M <- matrix(c(sum(compare.df$c_1_1), sum(compare.df$c_1_2), sum(compare.df$c_1_3),
+                sum(compare.df$c_2_1), sum(compare.df$c_2_2), sum(compare.df$c_2_3),
+                sum(compare.df$c_3_1), sum(compare.df$c_3_2), sum(compare.df$c_3_3)),
+                nrow = 3,
+                ncol = 3)
+    M
+    ##      [,1] [,2] [,3]
+    ## [1,]  334    0    0
+    ## [2,]    2  374   12
+    ## [3,]    0    0  178
     ```
     + Note that, in this example, Cluster 1 (truth) happens to correspond to Cluster 1 (estimated), Cluster 2 (truth) to Cluster 2 (estimated), and Cluster 3 (truth) to Cluster 3 (estimated). 
     + This may not always be the case depending on how dynCluster generates the cluster labels. Thus, before making comparisons, users should always visually inspect the correspondence between the "truth" and the output and reorder cluster labels when necessary.
