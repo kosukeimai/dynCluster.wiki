@@ -15,7 +15,7 @@
   install.packages(pkg, Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu")
   lapply(pkg, require, character.only = TRUE)
         
-  # set simulation ID number
+  # set the simulation ID number
   sim.id <- 25
         
   # set file directories
@@ -43,23 +43,23 @@
   # function to simulate Markov transitions
   run.sim <- function(P, num.periods = T, first.cluster = 1) {
           
-  # number of possible clusters
-  num.clusters <- nrow(P)
+    # number of possible clusters
+    num.clusters <- nrow(P)
           
-  # stores the clusters Z_t over time
-  clusters <- numeric(num.periods)
+    # stores the clusters Z_t over time
+    clusters <- numeric(num.periods)
           
-  # initialize variable for the first cluster 
-  clusters[1] <- first.cluster
+    # initialize variable for the first cluster 
+    clusters[1] <- first.cluster
           
-  for(t in 2:num.periods) {
-    # probability vector to simulate next state X_{t+1}
-    p <- P[clusters[t-1], ]
+    for(t in 2:num.periods) {
+      # probability vector to simulate next state X_{t+1}
+      p <- P[clusters[t-1], ]
             
-    # draw from multinomial and determine cluster
-    clusters[t] <-  which(rmultinom(n = 1, size = 1, p) == 1)
-   }
-   return(clusters)
+      # draw from multinomial and determine cluster
+      clusters[t] <-  which(rmultinom(n = 1, size = 1, p) == 1)
+     }
+     return(clusters)
   }
   ```
 
@@ -112,7 +112,7 @@
     df <- rbind(df.1, df.2) %>% 
       arrange(dyad)
         
-    # view first 10 rows of the data  
+    # view the first 10 rows of the data  
     head(df, 10)
     ##   cty1 cty2 dyad z1 z2 z3 z4 z5 z6 z7 z8 z9 z10
     ## 1    1   10 1_10  2  2  2  2  2  2  2  2  2   2
@@ -138,77 +138,74 @@
     ```
         
 + Simulate dyadic product-level trade data using the cluster membership data above.
-        ```R
-        # 1. set q_{kz}
-        Q <- matrix(NA, nrow = K, ncol = M)
-        Q[,1] <- runif(K, min=0.8, max=1) # cluster 1 is sparse trade
-        Q[,2] <- runif(K, min=0.5, max=0.8)
-        Q[,3] <- runif(K, min=0, max=0.2)
+    ```R
+    # 1. set q_{kz}
+    Q <- matrix(NA, nrow = K, ncol = M)
+    Q[,1] <- runif(K, min=0.8, max=1) # cluster 1 is sparse trade
+    Q[,2] <- runif(K, min=0.5, max=0.8)
+    Q[,3] <- runif(K, min=0, max=0.2)
         
-        # 2. set mu_{kz}
-        MU <- matrix(NA, nrow = K, ncol = M)
-        MU[,1] <- runif(K, min=100, max=1000)
-        MU[,2] <- runif(K, min=900, max=700000)
-        MU[,3] <- runif(K, min=300000, max=10000000)
+    # 2. set mu_{kz}
+    MU <- matrix(NA, nrow = K, ncol = M)
+    MU[,1] <- runif(K, min=100, max=1000)
+    MU[,2] <- runif(K, min=900, max=700000)
+    MU[,3] <- runif(K, min=300000, max=10000000)
         
-        # generate product-trade for each directed dyad
-        X <- matrix(NA, nrow = nrow(data), ncol = K)
+    # generate product-trade for each directed dyad
+    X <- matrix(NA, nrow = nrow(data), ncol = K)
         
-        for(i in 1:nrow(data)){
-            cty1 <- data$cty1[i]
-            cty2 <- data$cty2[i]
-            time <- data$time[i]
+    for(i in 1:nrow(data)){
+        cty1 <- data$cty1[i]
+        cty2 <- data$cty2[i]
+        time <- data$time[i]
         
-            #for(t in 1:T){
-                idx <- which(df$cty1 == cty1 & df$cty2 == cty2)
-                z_ijt <- df[idx,time+3] # extract cluster for given period 
-            #}
+        idx <- which(df$cty1 == cty1 & df$cty2 == cty2)
+        z_ijt <- df[idx,time+3] # extract cluster for given period 
         
-            X_ijtk <- rep(NA, length=K)
-            for(k in 1:K){
-                q_kz <- Q[k,z_ijt]
-                D_ijtk <- rbinom(1, 1, prob = q_kz)
-                if(D_ijtk == 0){ # positive trade
-                    W_ijtk <- max(100, rnorm(1,MU[k,z_ijt], 100))
-                    X_ijtk[k] <- W_ijtk
-                } else {
-                    X_ijtk[k] <- 0
-                }
+        X_ijtk <- rep(NA, length=K)
+        for(k in 1:K){
+            q_kz <- Q[k,z_ijt]
+            D_ijtk <- rbinom(1, 1, prob = q_kz)
+            if(D_ijtk == 0){ # positive trade
+                W_ijtk <- max(100, rnorm(1,MU[k,z_ijt], 100))
+                X_ijtk[k] <- W_ijtk
+            } else {
+                X_ijtk[k] <- 0
             }
-            X[i,] <- X_ijtk
-        
         }
+        X[i,] <- X_ijtk
         
-        # combine dyad, time, and trade data
-        data <- cbind(data, X)
+    }
         
-        # reorder vars
-        data.trade <- data %>% 
-          select(time, cty1, cty2, everything()) %>%
-          select(-dyad)
-          #select(time, cty1, cty2, `1`:`20`)
+    # combine dyad, time, and trade data
+    data <- cbind(data, X)
         
-        # change var names (package very picky about names)
-        prods <- paste("SITC0_", 1:K, sep="")
-        colnames(data.trade) <- c("year", "importer_ISO", "exporter_ISO", prods)
+    # reorder vars
+    data.trade <- data %>% 
+      select(time, cty1, cty2, everything()) %>%
+      select(-dyad)
         
-        # view first 5 rows and 10 columns of data
-        data.trade[1:5, 1:10]
-        ##   year importer_ISO exporter_ISO SITC0_1 SITC0_2 SITC0_3  SITC0_4 SITC0_5      SITC0_6   SITC0_7
-        ## 1    1            1            2       0       0       0      0.0       0     177.0528       0.0
-        ## 2    1            1            3       0       0       0 664344.6       0  536712.5031  133149.7
-        ## 3    1            1            4       0       0       0      0.0       0  536385.8453       0.0
-        ## 4    1            1            5  372390       0       0      0.0       0  536450.8843       0.0
-        ## 5    1            1            6 3171746 2797487 4872051 981809.8 2497946 1412988.9059 1075698.3
+    # change var names (package very picky about names)
+    prods <- paste("SITC0_", 1:K, sep="")
+    colnames(data.trade) <- c("year", "importer_ISO", "exporter_ISO", prods)
         
-        # write/save data by time period (1961, 1962, ..., 1970)
-        for(t in 1:T){
-          sub <- data.trade[data.trade$year == t,]
-          filename <- paste(SIM_INPUT, "/dynamic_", as.character(1960+t), ".csv", sep="")
-          write.table(sub, filename, sep ="\t", row.names = FALSE, quote= FALSE)
-        }
-        ```
-      + Note that users can replace these files (`dynamic_1961.csv`, `dynamic_1962.csv`, ..., `dynamic_1970.csv`) with their own data in real applications. However, file names and format need to be exactly the same in the current version for dynCluster to work. For example, file names need to begin with `dynamic_` and column names need to start with `SITC0_` (4 characters + 1 integer + underscore).
+    # view first 5 rows and 10 columns of data
+    data.trade[1:5, 1:10]
+    ##   year importer_ISO exporter_ISO SITC0_1 SITC0_2 SITC0_3  SITC0_4 SITC0_5      SITC0_6   SITC0_7
+    ## 1    1            1            2       0       0       0      0.0       0     177.0528       0.0
+    ## 2    1            1            3       0       0       0 664344.6       0  536712.5031  133149.7
+    ## 3    1            1            4       0       0       0      0.0       0  536385.8453       0.0
+    ## 4    1            1            5  372390       0       0      0.0       0  536450.8843       0.0
+    ## 5    1            1            6 3171746 2797487 4872051 981809.8 2497946 1412988.9059 1075698.3
+        
+    # write/save data by time period (1961, 1962, ..., 1970)
+    for(t in 1:T){
+      sub <- data.trade[data.trade$year == t,]
+      filename <- paste(SIM_INPUT, "/dynamic_", as.character(1960+t), ".csv", sep="")
+      write.table(sub, filename, sep ="\t", row.names = FALSE, quote= FALSE)
+    }
+    ```
+  + Note that users can replace these files (`dynamic_1961.csv`, `dynamic_1962.csv`, ..., `dynamic_1970.csv`) with their own data in real applications. However, file names and format need to be exactly the same in the current version for dynCluster to work. For example, file names need to begin with `dynamic_` and column names need to start with `SITC0_` (4 characters + 1 integer + underscore).
 
 3. Besides the dyadic trade data, dynCluster also requires `config.txt` to run. The file contains the parameters used in the simulation.
 
