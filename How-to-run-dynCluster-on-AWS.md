@@ -4,65 +4,64 @@
 2. Once dynCluster is installed, the R code below creates a small simulated dataset that follows the data generating process described in our paper. The toy example runs on **t2.micro** instances on AWS, which is available as a [free tier](https://aws.amazon.com/free/).
 
 + Set up: `10` countries (`90` directed-dyads) trading `40` products over `10` time periods. Dyads belong to `3` different clusters.
-        ```R
-        # set clean slate
-        rm(list = ls())
-        date()
+  ```R
+  # set clean slate
+  rm(list = ls())
+  date()
         
-        # load packages
-        pkg <- c("foreign", "dplyr", "ggplot2", "stringr", "tidyr", "purrr", 
-             "RColorBrewer", "plotrix")
-        install.packages(pkg, Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu")
-        lapply(pkg, require, character.only = TRUE)
+  # load packages
+  pkg <- c("foreign", "dplyr", "ggplot2", "stringr", "tidyr", "purrr", 
+           "RColorBrewer", "plotrix")
+  install.packages(pkg, Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu")
+  lapply(pkg, require, character.only = TRUE)
         
-        # set simulation ID number
-        sim.id <- 25
+  # set simulation ID number
+  sim.id <- 25
         
-        # set file directories
-        MAIN_DIR <- "~/dynCluster-master"
-        SIM_INPUT <- paste(MAIN_DIR, "/sim-", sim.id, sep = "")
+  # set file directories
+  MAIN_DIR <- "~/dynCluster-master"
+  SIM_INPUT <- paste(MAIN_DIR, "/sim-", sim.id, sep = "")
         
-        # set seed
-        set.seed(1234)
+  # set seed
+  set.seed(1234)
         
-        # set constants
-        N <- 10 # number of units
-        T <- 10 # number of time periods
-        M <- 3 # number of clusters
-        K <- 40 # number of products
-        ndyads <- choose(N, 2)*2 # number of dyads
+  # set constants
+  N <- 10 # number of units
+  T <- 10 # number of time periods
+  M <- 3 # number of clusters
+  K <- 40 # number of products
+  ndyads <- choose(N, 2)*2 # number of dyads
         
-        # set M by M transition matrix 
-        # where (i,j)th element specifies the probabilty that a dyad in 
-        # cluster i in time t-1 will move to cluster j in time t (each 
-        # row of this matrix should sum up to 1)
-        P <- diag(.85, M)
-        transition <- 0.15/(M-1)
-        P[P!=.85] <- transition
+  # set M by M transition matrix 
+  # where (i,j)th element specifies the probabilty that a dyad in 
+  # cluster i in time t-1 will move to cluster j in time t (each 
+  # row of this matrix should sum up to 1)
+  P <- diag(.85, M)
+  transition <- 0.15/(M-1)
+  P[P!=.85] <- transition
         
-        # function to simulate Markov transitions
-        run.sim <- function(P, num.periods = T, first.cluster = 1) {
+  # function to simulate Markov transitions
+  run.sim <- function(P, num.periods = T, first.cluster = 1) {
           
-          # number of possible clusters
-          num.clusters <- nrow(P)
+  # number of possible clusters
+  num.clusters <- nrow(P)
           
-          # stores the clusters Z_t through time
-          clusters <- numeric(num.periods)
+  # stores the clusters Z_t over time
+  clusters <- numeric(num.periods)
           
-          # initialize variable for first state 
-          clusters[1] <- first.cluster
+  # initialize variable for the first cluster 
+  clusters[1] <- first.cluster
           
-          for(t in 2:num.periods) {
+  for(t in 2:num.periods) {
+    # probability vector to simulate next state X_{t+1}
+    p <- P[clusters[t-1], ]
             
-            # probability vector to simulate next state X_{t+1}
-            p <- P[clusters[t-1], ]
-            
-            ## draw from multinomial and determine state
-            clusters[t] <-  which(rmultinom(n = 1, size = 1, p) == 1)
-          }
-          return(clusters)
-        }
-        ```
+    # draw from multinomial and determine cluster
+    clusters[t] <-  which(rmultinom(n = 1, size = 1, p) == 1)
+   }
+   return(clusters)
+  }
+  ```
     + Create dyadic cluster membership data, i.e., the cluster assignment of each dyad for each time period. The ultimate goal of this toy example is to see how well dynCluster can recover the true cluster membership data.
         ```R
         # create dyad-time indices
