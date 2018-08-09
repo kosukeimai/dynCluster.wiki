@@ -1,7 +1,3 @@
-Welcome to the dynCluster (Dynamic Clustering Algorithm) wiki!
-
-This wiki demonstrates how to install and run dynCluster on [Amazon Web Services](https://aws.amazon.com/). For more details on the algorithm, see [Kim, Liao, Imai (2018)](https://www.stevenliao.org/uploads/2/5/6/9/25699716/bigtrade.pdf).
-
 ### Dependencies of This Package:
 
     * boost/1.55.0
