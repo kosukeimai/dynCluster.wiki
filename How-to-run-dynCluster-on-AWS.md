@@ -721,7 +721,7 @@
 
     True Product Proportion             |  Estimated Product Proportion
     :-------------------------:|:-------------------------:
-    ![](images/TF_heatmap_demeaned_truth.png)  |  ![Estimated](images/TF_heatmap_demeaned_est.png)
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/TF_heatmap_demeaned_truth.pngng)  |  ![Estimated](https://github.com/kosukeimai/dynCluster/blob/master/images/TF_heatmap_demeaned_est.png)
   
   
 9. Overall, dynCluster correctly recovered **98.4%** of the true dyadic cluster membership.
