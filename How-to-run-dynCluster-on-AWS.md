@@ -732,6 +732,7 @@
     
     # clean
     compare.df <- compare.df.m %>%
+      distinct(dyad, year, .keep_all = TRUE) %>%
       rename(cluster_truth = cluster.x,
              cluster_out = cluster.y) %>%
       select(cty1, cty2, dyad, imp, exp, year, cluster_truth, cluster_out) 
