@@ -760,16 +760,27 @@
     ## [1] 0.9844444
 
     # create matrix to show results
-    M <- matrix(c(sum(compare.df$c_1_1), sum(compare.df$c_1_2), sum(compare.df$c_1_3),
-                sum(compare.df$c_2_1), sum(compare.df$c_2_2), sum(compare.df$c_2_3),
-                sum(compare.df$c_3_1), sum(compare.df$c_3_2), sum(compare.df$c_3_3)),
-                nrow = 3,
-                ncol = 3)
+    M <- matrix(c(sum(compare.df$c_1_1), sum(compare.df$c_1_2), sum(compare.df$c_1_3), 
+                  sum(compare.df$c_1_1, compare.df$c_1_2, compare.df$c_1_3),
+                  sum(compare.df$c_2_1), sum(compare.df$c_2_2), sum(compare.df$c_2_3), 
+                  sum(compare.df$c_2_1, compare.df$c_2_2, compare.df$c_2_3),
+                  sum(compare.df$c_3_1), sum(compare.df$c_3_2), sum(compare.df$c_3_3), 
+                  sum(compare.df$c_3_1, compare.df$c_3_2, compare.df$c_3_3),
+                  sum(compare.df$c_1_1, compare.df$c_2_1, compare.df$c_3_1),
+                  sum(compare.df$c_1_2, compare.df$c_2_2, compare.df$c_3_2),
+                  sum(compare.df$c_1_3, compare.df$c_2_3, compare.df$c_3_3),
+                  sum(sum(compare.df$c_1_1), sum(compare.df$c_1_2), sum(compare.df$c_1_3),
+                      sum(compare.df$c_2_1), sum(compare.df$c_2_2), sum(compare.df$c_2_3),
+                      sum(compare.df$c_3_1), sum(compare.df$c_3_2), sum(compare.df$c_3_3))),
+                nrow = 4,
+                ncol = 4)
+
     M
-    ##      [,1] [,2] [,3]
-    ## [1,]  334    0    0
-    ## [2,]    2  374   12
-    ## [3,]    0    0  178
+    ##      [,1] [,2] [,3] [,4]
+    ## [1,]  167    0    0  167
+    ## [2,]    1  187    6  194
+    ## [3,]    0    0   89   89
+    ## [4,]  168  187   95  450
     ```
     + Note that, in this example, Cluster 1 (truth) happens to correspond to Cluster 1 (estimated), Cluster 2 (truth) to Cluster 2 (estimated), and Cluster 3 (truth) to Cluster 3 (estimated). 
     + This may not always be the case depending on how dynCluster generates the cluster labels. Thus, before making comparisons, users should always visually inspect the correspondence between the "truth" and the output and reorder cluster labels when necessary.
