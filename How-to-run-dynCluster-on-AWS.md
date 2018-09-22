@@ -223,7 +223,7 @@
   + `QFILE`: output file for the Bernoulli probabilities for zero trade
   + `MUFILE`: output file for the mean of the normal distribution
   + `SIGMAQFILE`: output file for the variance of the normal distribution
-  + `PIEFILE`: output file for mixture probabilities
+  + `PIFILE`: output file for mixture probabilities
   + `ZETAFILE`: output file for mixture responsibilities
   + `TFFILE`: output file for cluster trade proportions (non-weighted by time)
   + `PMATFILE`: output file for cluster transition probabilities
