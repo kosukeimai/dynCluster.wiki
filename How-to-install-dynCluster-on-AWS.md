@@ -2,7 +2,7 @@
 
     * boost (1.55.0)
     * openmpi (2.1.1)
-    * R (>= 3.0, imports: dplyr, knitr, purrr, Rcpp, tidyr)
+    * R (>= 3.0, imports: dplyr, knitr, purrr, Rcpp, stats, tidyr, utils)
 
 ### Step-by-Step Installation Instructions: 
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
