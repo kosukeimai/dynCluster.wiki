@@ -106,7 +106,7 @@
     ```    
     ```R    
     dir.create(Sys.getenv("R_LIBS_USER"), showWarnings = FALSE, recursive = TRUE)
-    install.packages(c("Rcpp", "knitr"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu" )
+    install.packages(c("dplyr", "knitr", "purrr", "Rcpp", "tidyr"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu" )
     ```
     ```sh
     q()
