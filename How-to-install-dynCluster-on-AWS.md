@@ -16,7 +16,7 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/launch-instance.png)
 
 
-3. Choose instance type *Amazon Linux 2 AMI*.
+3. Choose instance type *Amazon Linux AMI*.
 
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/choose-instance.png)
 
