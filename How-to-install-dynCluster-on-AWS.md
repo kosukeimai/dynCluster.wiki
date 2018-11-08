@@ -1,8 +1,8 @@
 ### Dependencies of This Package:
 
     * boost/1.55.0
-    * openmpi
-    * R (imports: dplyr, knitr, purrr, Rcpp, tidyr)
+    * openmpi/2.1.1
+    * R (>= 3.0, imports: dplyr, knitr, purrr, Rcpp, tidyr)
 
 ### Step-by-Step Installation Instructions: 
 1. Create an [Amazon AWS account](https://aws.amazon.com/).
