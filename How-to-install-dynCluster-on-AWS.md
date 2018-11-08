@@ -1,7 +1,7 @@
 ### Dependencies of This Package:
 
-    * boost/1.55.0
-    * openmpi/2.1.1
+    * boost (1.55.0)
+    * openmpi (2.1.1)
     * R (>= 3.0, imports: dplyr, knitr, purrr, Rcpp, tidyr)
 
 ### Step-by-Step Installation Instructions: 
