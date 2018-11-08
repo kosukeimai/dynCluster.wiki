@@ -61,6 +61,7 @@
 
 9. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2) to your local computer.
 
+
 10. Open a separate terminal and transfer the downloaded packages to your instance. In this example, the packages were downloaded to `~/Dropbox/aws/` and transferred to `~/` on the instance.
     ```sh
     scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
@@ -69,15 +70,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/transfer-packages.png)
 
 
-11. Unzip dynCluster on your instance.
-    ```sh
-    unzip dynCluster-master.zip
-    rm dynCluster-master.zip
-    ```
-    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/unzip.png)
-
-
-12. Un-tar and build Boost on your instance.
+11. Un-tar and build Boost on your instance.
     ```sh
     JOBS=`grep -c ^processor /proc/cpuinfo`
     export BOOST_VERSION="1_55_0"
@@ -91,7 +84,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/untar.png)
 
 
-13. Set up support for libraries installed in `/usr/local/lib`
+12. Set up support for libraries installed in `/usr/local/lib`
     ```sh
     sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
     sudo ldconfig
@@ -99,7 +92,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-library-support.png)
 
 
-14. Open R, and install R packages that dynCluster depends on.
+13. Open R, and install R packages that dynCluster depends on.
     ```sh
     R
     ```    
@@ -113,7 +106,15 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-R.png)
 
 
-15. Final step: build the dynCluster package.
+14. Unzip dynCluster on your instance.
+    ```sh
+    unzip dynCluster-master.zip
+    rm dynCluster-master.zip
+    ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/unzip.png)
+
+
+15. Final step: build the dynCluster package!
     ```sh
     cd ~/dynCluster-master/
     R CMD build .
