@@ -16,7 +16,7 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/launch-instance.png)
 
 
-3. Choose instance type *Amazon Linux AMI*.
+3. Choose instance type *Amazon Linux 2 AMI*.
 
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/choose-instance.png)
 
@@ -55,7 +55,8 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/sudo-yum-update.png)
 
    ```sh
-   sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
+   sudo yum -y install make gcc-c++ openmpi-2.1.1
+   sudo amazon-linux-extras install R3.4
    ```
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/install-openmpi.png)
 
