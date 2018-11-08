@@ -15,7 +15,7 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/launch-instance.png)
 
 
-3. Choose instance type *Amazon Linux AMI*.
+3. Choose instance type *Amazon Linux AMI 2018.03.0*.
 
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/choose-instance.png)
 
