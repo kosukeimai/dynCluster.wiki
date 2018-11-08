@@ -54,7 +54,7 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/sudo-yum-update.png)
 
    ```sh
-   sudo yum -y install make gcc-c++ openmpi-2.1.1 R-3.4.1
+   sudo yum -y install make gcc-c++ openmpi-2.1.1 openssl-devel libxml2-devel curl-devel R-3.4.1
    ```
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/install-openmpi.png)
 
