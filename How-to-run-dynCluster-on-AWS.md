@@ -83,58 +83,58 @@
     distinct(dyad, .keep_all = TRUE) %>%
     mutate(z1 = sample(1:M, ndyads/2, replace = TRUE))
         
-    # simulate cluster membership for T transitions
-    trans.list <- list()
+  # simulate cluster membership for T transitions
+  trans.list <- list()
     for(i in 1:nrow(d1)){
       sim.out <- run.sim(P, T, d1$z1[i])
       trans.list[[i]] <- sim.out # add it to list
     }
         
-    # combine into a data frame
-    trans.df <- do.call(rbind, trans.list)
+  # combine into a data frame
+  trans.df <- do.call(rbind, trans.list)
         
-    # add time labels
-    colnames(trans.df) <- paste("z", seq(1:T), sep = "")
+  # add time labels
+  colnames(trans.df) <- paste("z", seq(1:T), sep = "")
         
-    # combine dyads and cluster membership info
-    df.1 <- cbind(d1 %>% select(-z1, -time), trans.df)
+  # combine dyads and cluster membership info
+  df.1 <- cbind(d1 %>% select(-z1, -time), trans.df)
         
-    # create similar df but flipping the direction of dyads
-    df.2 <- cbind(df.1$cty2, df.1$cty1, df.1)
-    df.2 <- df.2 %>%
-      select(-cty1, -cty2) %>%
-      rename(cty1 = `df.1$cty2`,
-             cty2 = `df.1$cty1`)
+  # create similar df but flipping the direction of dyads
+  df.2 <- cbind(df.1$cty2, df.1$cty1, df.1)
+  df.2 <- df.2 %>%
+    select(-cty1, -cty2) %>%
+    rename(cty1 = `df.1$cty2`,
+           cty2 = `df.1$cty1`)
         
-    # stack dataframes to get the full directed-dyad cluster membership data
-    # each row contains one directed-dyad and its cluster membership in each period
-    # column names: cty1, cty2, dyad, z1, z2, ..., z_t
-    df <- rbind(df.1, df.2) %>% 
-      arrange(dyad)
+  # stack dataframes to get the full directed-dyad cluster membership data
+  # each row contains one directed-dyad and its cluster membership in each period
+  # column names: cty1, cty2, dyad, z1, z2, ..., z_t
+  df <- rbind(df.1, df.2) %>% 
+    arrange(dyad)
         
-    # view the first 10 rows of the data  
-    head(df, 10)
-    ##   cty1 cty2 dyad z1 z2 z3 z4 z5 z6 z7 z8 z9 z10
-    ## 1    1   10 1_10  2  2  2  2  2  2  2  2  2   2
-    ## 2   10    1 1_10  2  2  2  2  2  2  2  2  2   2
-    ## 3    1    2  1_2  1  1  1  1  1  1  1  1  1   1
-    ## 4    2    1  1_2  1  1  1  1  1  1  1  1  1   1
-    ## 5    1    3  1_3  2  2  2  2  2  2  2  2  2   2
-    ## 6    3    1  1_3  2  2  2  2  2  2  2  2  2   2
-    ## 7    1    4  1_4  2  2  2  2  2  1  1  1  1   1
-    ## 8    4    1  1_4  2  2  2  2  2  1  1  1  1   1
-    ## 9    1    5  1_5  2  2  2  2  2  2  2  2  2   2
-    ## 10   5    1  1_5  2  2  2  2  2  2  2  2  2   2
+  # view the first 10 rows of the data  
+  head(df, 10)
+  ##   cty1 cty2 dyad z1 z2 z3 z4 z5 z6 z7 z8 z9 z10
+  ## 1    1   10 1_10  2  2  2  2  2  2  2  2  2   2
+  ## 2   10    1 1_10  2  2  2  2  2  2  2  2  2   2
+  ## 3    1    2  1_2  1  1  1  1  1  1  1  1  1   1
+  ## 4    2    1  1_2  1  1  1  1  1  1  1  1  1   1
+  ## 5    1    3  1_3  2  2  2  2  2  2  2  2  2   2
+  ## 6    3    1  1_3  2  2  2  2  2  2  2  2  2   2
+  ## 7    1    4  1_4  2  2  2  2  2  1  1  1  1   1
+  ## 8    4    1  1_4  2  2  2  2  2  1  1  1  1   1
+  ## 9    1    5  1_5  2  2  2  2  2  2  2  2  2   2
+  ## 10   5    1  1_5  2  2  2  2  2  2  2  2  2   2
           
-    # write/save data
-    if (!dir.exists(SIM_INPUT)){
-      print("Directory does not exist! Creating...")
-      dir.create(SIM_INPUT)
-      write.csv(df, paste(SIM_INPUT, "/truth.csv", sep = ""), row.names = FALSE)
+  # write/save data
+  if (!dir.exists(SIM_INPUT)){
+    print("Directory does not exist! Creating...")
+    dir.create(SIM_INPUT)
+    write.csv(df, paste(SIM_INPUT, "/truth.csv", sep = ""), row.names = FALSE)
       
-    } else {
-      write.csv(df, paste(SIM_INPUT, "/truth.csv", sep = ""), row.names = FALSE)
-    }
+  } else {
+    write.csv(df, paste(SIM_INPUT, "/truth.csv", sep = ""), row.names = FALSE)
+  }
     ```
         
 + Simulate dyadic product-level trade data using the cluster membership data above.
