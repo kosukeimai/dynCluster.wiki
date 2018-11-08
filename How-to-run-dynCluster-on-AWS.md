@@ -641,7 +641,7 @@
     ## 3 0.02507445 0.02339466 0.0254539034 0.01728950 0.02655064
 
     # save 
-    write.csv(tf.truth, file = paste(SIM_FOLDER, "TF-truth.csv", sep = ""), 
+    write.csv(tf.truth, file = paste(SIM_FOLDER, "/TF-truth.csv", sep = ""), 
                 row.names = FALSE)
     ```
 
