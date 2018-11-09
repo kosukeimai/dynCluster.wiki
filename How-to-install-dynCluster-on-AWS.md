@@ -127,4 +127,4 @@
     sudo useradd <usernamehere>
     sudo passwd <usernamehere>
     ```
-    Open your broswer and go to the following url (instance's public DNS + ":8787"): ec2-user@ec2...compute.amazonaws.com:8787. Log in with your username and password created above.
+    Open your browser and enter the following url: `<your instance's public DNS here>:8787` Then, log in using your username and password created from above.
