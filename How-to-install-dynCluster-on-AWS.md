@@ -101,15 +101,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-R.png)
 
 
-13. *Optional*: Install Rstudio Server, which allows users to run RStudio on AWS anywhere through their web browser. For more details, see [RStudio in the Cloud I: Amazon Web Services](http://strimas.com/r/rstudio-cloud-1/).
-    ```sh
-    wget https://download2.rstudio.org/rstudio-server-rhel-1.1.463-x86_64.rpm
-    sudo yum install rstudio-server-rhel-1.1.463-x86_64.rpm
-    sudo useradd <usernamehere>
-    sudo passwd <usernamehere>
-    ```
-
-14. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package to your instance and unzip.
+13. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package to your instance and unzip.
     ```sh
     wget https://github.com/kosukeimai/dynCluster/archive/master.zip
     unzip master.zip
@@ -127,3 +119,11 @@
     R CMD INSTALL .
     ```
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/build-dynCluster.png)
+
+15. *Optional*: Install Rstudio Server, which allows users to run RStudio on AWS anywhere through their web browser. For more details, see [RStudio in the Cloud I: Amazon Web Services](http://strimas.com/r/rstudio-cloud-1/).
+    ```sh
+    wget https://download2.rstudio.org/rstudio-server-rhel-1.1.463-x86_64.rpm
+    sudo yum install rstudio-server-rhel-1.1.463-x86_64.rpm
+    sudo useradd <usernamehere>
+    sudo passwd <usernamehere>
+    ```
