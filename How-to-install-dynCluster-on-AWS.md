@@ -127,5 +127,5 @@
     sudo useradd <usernamehere>
     sudo passwd <usernamehere>
     ```
-    Open your browser and enter the following url: `<your instance's public DNS here>:8787` Then, log in using your username and password created above.
+    Next, open your browser and enter the following url: `<your instance's public DNS here>:8787` Lastly, log in using your username and password created above and install dynCluster and other R packages.
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/rstudio-server.png)
