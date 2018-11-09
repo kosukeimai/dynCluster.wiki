@@ -112,7 +112,7 @@
     ```
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/build-dynCluster.png)
 
-    *Optional*: Install [RStudio Server](https://www.rstudio.com/products/rstudio/#Server), which allows users to run RStudio on AWS anywhere through their web browser. For more details, see [RStudio in the Cloud I: Amazon Web Services](http://strimas.com/r/rstudio-cloud-1/).
+15. *Optional*: Install [RStudio Server](https://www.rstudio.com/products/rstudio/#Server), which allows users to run RStudio on AWS anywhere through their web browser. For more details, see [RStudio in the Cloud I: Amazon Web Services](http://strimas.com/r/rstudio-cloud-1/).
     ```sh
     wget https://download2.rstudio.org/rstudio-server-rhel-1.1.463-x86_64.rpm
     sudo yum install rstudio-server-rhel-1.1.463-x86_64.rpm
