@@ -112,8 +112,8 @@
 14. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package to your instance and unzip.
     ```sh
     wget https://github.com/kosukeimai/dynCluster/archive/master.zip
-    unzip dynCluster-master.zip
-    rm dynCluster-master.zip
+    unzip master.zip
+    rm master.zip
     ```
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/unzip.png)
 
