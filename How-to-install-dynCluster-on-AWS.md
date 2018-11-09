@@ -64,19 +64,9 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/install-openmpi.png)
 
 
-10. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package and [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2) to your local computer.
-
-
-11. Open a separate terminal and transfer the downloaded packages to your instance. In this example, the packages were downloaded to `~/Dropbox/aws/` and transferred to `~/` on the instance.
+10. Download and build [boost/1.55.0](http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2) on your instance.
     ```sh
-    scp -i tutorial.pem ~/Dropbox/aws/dynCluster-master.zip ec2-user@ec2...compute.amazonaws.com:~
-    scp -i tutorial.pem ~/Dropbox/aws/boost_1_55_0.tar.bz2  ec2-user@ec2...compute.amazonaws.com:~
-    ```
-    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/transfer-packages.png)
-
-
-12. Un-tar and build Boost on your instance.
-    ```sh
+    wget http://sourceforge.net/projects/boost/files/boost/1.55.0/boost_1_55_0.tar.bz2
     JOBS=`grep -c ^processor /proc/cpuinfo`
     export BOOST_VERSION="1_55_0"
     tar xf boost_${BOOST_VERSION}.tar.bz2
@@ -89,7 +79,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/untar.png)
 
 
-13. Set up support for libraries installed in `/usr/local/lib`
+11. Set up support for libraries installed in `/usr/local/lib`
     ```sh
     sudo bash -c "echo '/usr/local/lib' > /etc/ld.so.conf.d/boost.conf"
     sudo ldconfig
@@ -97,7 +87,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-library-support.png)
 
 
-14. Open R, and install R packages that dynCluster depends on.
+12. Open R, and install R packages that dynCluster depends on.
     ```sh
     R
     ```    
@@ -111,7 +101,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-R.png)
 
 
-15. Unzip dynCluster on your instance.
+13. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package to your instance and unzip.
     ```sh
     unzip dynCluster-master.zip
     rm dynCluster-master.zip
@@ -119,7 +109,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/unzip.png)
 
 
-16. Final step: build the dynCluster package!
+14. Final step: build the dynCluster package!
     ```sh
     cd ~/dynCluster-master/
     R CMD build .
