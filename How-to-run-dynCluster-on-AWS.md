@@ -686,7 +686,7 @@
 7. Plot the **true** cluster proportion data as a heatmap.
     ```R
     # load tf file
-    tf.truth <- read.csv(paste(SIM_FOLDER, "TF-truth.csv", sep = ""), 
+    tf.truth <- read.csv(paste(SIM_FOLDER, "/TF-truth.csv", sep = ""), 
                          as.is = TRUE) # file contains mean proportions
     
     # set ordering of clusters
