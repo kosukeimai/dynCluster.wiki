@@ -127,5 +127,5 @@
     sudo useradd <usernamehere>
     sudo passwd <usernamehere>
     ```
-    Open your browser and enter the following url: `<your instance's public DNS here>:8787` Then, log in using your username and password from above.
+    Open your browser and enter the following url: `<your instance's public DNS here>:8787` Then, log in using your username and password created above.
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/rstudio-server.png)
