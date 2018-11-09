@@ -87,7 +87,7 @@
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/set-library-support.png)
 
 
-12. Open R and install packages needed before installing dynCluster
+12. Open R and install packages needed before installing dynCluster.
     ```sh
     R
     ```    
