@@ -25,7 +25,7 @@
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/choose-spec.png)
 
 
-5. Configure Security Group to allow access for RStudio Server, Shiny, wget, etc. Add two new rules: "Custom TCP" | Port Range "8787" | Source "Anywhere" and "Custom TCP" | Port Range "2828" | Source "Anywhere"
+5. Configure Security Group to allow access for RStudio Server, Shiny, wget, etc. Create a new security group and add two rules: "Custom TCP" | Port Range "8787" | Source "Anywhere" and "Custom TCP" | Port Range "2828" | Source "Anywhere"
 
    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/configure-security.png)
 
