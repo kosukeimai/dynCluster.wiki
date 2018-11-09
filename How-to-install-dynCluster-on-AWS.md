@@ -119,9 +119,9 @@
     sudo useradd <usernamehere>
     sudo passwd <usernamehere>
     ```
-    Next, open your browser and enter the following url: `<your instance's public DNS here>:8787`
-    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/rstudio-server.png)
-    Lastly, log in using your username and password created above and install dynCluster directly from github.
+    Next, open your browser, enter the following url: `<your instance's public DNS here>:8787`
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/rstudio-server.png), and log in using your username and password created above.
+    Lastly, install dynCluster directly from GitHub.
     ```R
     library(devtools)
     install_github("kosukeimai/dynCluster")
