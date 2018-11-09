@@ -96,13 +96,23 @@
     install.packages(c("dplyr", "knitr", "purrr", "Rcpp", "tidyr", "devtools"), Sys.getenv("R_LIBS_USER"), repos = "http://cran.case.edu")
     ```
 
-13. Final step: build and install the dynCluster package!
-    ```R
-    library(devtools)
-    install_github("kosukeimai/dynCluster")
+13. Download the [dynCluster](https://github.com/kosukeimai/dynCluster/archive/master.zip) package to your instance and unzip.
+    ```sh
+    wget https://github.com/kosukeimai/dynCluster/archive/master.zip
+    unzip master.zip
+    rm master.zip
     ```
 
-14. *Optional*: Install [RStudio Server](https://www.rstudio.com/products/rstudio/#Server), which allows users to run RStudio on AWS anywhere through their web browser. For more details, see [RStudio in the Cloud I: Amazon Web Services](http://strimas.com/r/rstudio-cloud-1/).
+14. Final step: build the dynCluster package!
+    ```sh
+    cd ~/dynCluster-master/
+    R CMD build .
+    R CMD check .
+    R CMD INSTALL .
+    ```
+    ![](https://github.com/kosukeimai/dynCluster/blob/master/images/build-dynCluster.png)
+
+    *Optional*: Install [RStudio Server](https://www.rstudio.com/products/rstudio/#Server), which allows users to run RStudio on AWS anywhere through their web browser. For more details, see [RStudio in the Cloud I: Amazon Web Services](http://strimas.com/r/rstudio-cloud-1/).
     ```sh
     wget https://download2.rstudio.org/rstudio-server-rhel-1.1.463-x86_64.rpm
     sudo yum install rstudio-server-rhel-1.1.463-x86_64.rpm
@@ -111,7 +121,7 @@
     ```
     Next, open your browser and enter the following url: `<your instance's public DNS here>:8787`
     ![](https://github.com/kosukeimai/dynCluster/blob/master/images/rstudio-server.png)
-    Lastly, log in using your username and password created above and install dynCluster.
+    Lastly, log in using your username and password created above and install dynCluster directly from github.
     ```R
     library(devtools)
     install_github("kosukeimai/dynCluster")
